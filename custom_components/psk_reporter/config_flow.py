@@ -29,7 +29,7 @@ from .const import (
 from .psk import (
     InvalidGrid,
     PskReporterError,
-    fetch,
+    fetch_activity,
     grid_from_location,
     normalize_grid,
 )
@@ -54,7 +54,7 @@ class PskReporterConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(grid)
                 self._abort_if_unique_id_configured()
                 try:
-                    await fetch(async_get_clientsession(self.hass), grid)
+                    await fetch_activity(async_get_clientsession(self.hass), grid)
                 except PskReporterError:
                     errors["base"] = "cannot_connect"
                 else:

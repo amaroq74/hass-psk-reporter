@@ -25,6 +25,7 @@ def test_parse_sums_by_band():
         "7080000 5 1 0 1\n"
         "14074000 7 4 2 2\n"
         "# frequency score #spots #tx #rx\n"
+        "# grid CM87, 5 mins\n"
     )
     result = parse(text)
     assert result["40m"] == BandActivity(15, 3, 1, 4)
@@ -34,7 +35,10 @@ def test_parse_sums_by_band():
 
 
 def test_parse_band_edges_inclusive_and_out_of_band_ignored():
-    text = "1800000 1 1 0 1\n2000000 2 1 0 1\n2000001 4 1 0 1\n5000000 8 1 0 1\n"
+    text = (
+        "1800000 1 1 0 1\n2000000 2 1 0 1\n2000001 4 1 0 1\n5000000 8 1 0 1\n"
+        "# grid CM87, 5 mins\n"
+    )
     result = parse(text)
     assert result["160m"].score == 3
     assert sum(band.score for band in result.values()) == 3
@@ -64,9 +68,17 @@ def test_parse_rejects_html():
 
 
 def test_parse_tolerates_whitespace():
-    clean = parse("7070000 10 2 1 3\n14074000 7 4 2 2\n")
-    messy = parse("7070000  10 2 1 3\r\n\r\n14074000 7 4 2 2  \r\n")
+    clean = parse("7070000 10 2 1 3\n14074000 7 4 2 2\n# grid CM87, 5 mins\n")
+    messy = parse(
+        "7070000  10 2 1 3\r\n\r\n14074000 7 4 2 2  \r\n# grid CM87, 5 mins\r\n\r\n"
+    )
     assert messy == clean
+
+
+@pytest.mark.parametrize("text", ["", "  \r\n\n", "7070000 10 2 1 3\n"])
+def test_parse_rejects_empty_or_truncated(text):
+    with pytest.raises(PskParseError):
+        parse(text)
 
 
 def test_normalize_grid():
@@ -110,4 +122,10 @@ async def test_fetch_returns_text(hass, aioclient_mock):
 async def test_fetch_errors(hass, aioclient_mock, failure):
     aioclient_mock.get(ACTIVITY_URL, params={"grid": "CM87"}, **failure)
     with pytest.raises(PskConnectionError):
+        await fetch(async_get_clientsession(hass), "CM87")
+
+
+async def test_fetch_undecodable_body(hass, aioclient_mock):
+    aioclient_mock.get(ACTIVITY_URL, params={"grid": "CM87"}, content=b"\xff\xfe\xfa")
+    with pytest.raises(PskParseError):
         await fetch(async_get_clientsession(hass), "CM87")

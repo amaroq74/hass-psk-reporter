@@ -70,6 +70,15 @@ async def test_cannot_connect(hass, aioclient_mock):
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
+async def test_non_summary_reply_cannot_connect(hass, aioclient_mock):
+    serve(aioclient_mock, text="<html>Service Unavailable</html>")
+    result = await open_form(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_GRID: "CM87"}
+    )
+    assert result["errors"] == {"base": "cannot_connect"}
+
+
 async def test_duplicate_grid_any_case(hass, mock_busy):
     make_entry("CM87").add_to_hass(hass)
     result = await open_form(hass)

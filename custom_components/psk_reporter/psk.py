@@ -84,10 +84,17 @@ def grid_from_location(latitude: float, longitude: float) -> str:
 
 
 def parse(text: str) -> dict[str, BandActivity]:
-    """Sum an activity summary by band. Every band is present."""
+    """Sum an activity summary by band. Every band is present.
+
+    A real summary always ends with a "# grid ..." line, even when quiet, so a
+    reply without one is empty or cut short and is rejected.
+    """
     totals = {band: [0, 0, 0, 0] for band in BANDS}
+    complete = False
     for line in text.splitlines():
         line = line.strip()
+        if line.startswith("# grid"):
+            complete = True
         if not line or line.startswith("#"):
             continue
         fields = line.split()
@@ -100,6 +107,8 @@ def parse(text: str) -> dict[str, BandActivity]:
         for band, (low, high) in BANDS.items():
             if low <= freq <= high:
                 totals[band] = [a + b for a, b in zip(totals[band], counts)]
+    if not complete:
+        raise PskParseError("Activity summary is empty or incomplete")
     return {band: BandActivity(*values) for band, values in totals.items()}
 
 
@@ -112,6 +121,8 @@ async def fetch(session: aiohttp.ClientSession, grid: str) -> str:
             if response.status != 200:
                 raise PskConnectionError(f"PSK Reporter returned {response.status}")
             return await response.text()
+    except UnicodeDecodeError as err:
+        raise PskParseError(f"PSK Reporter sent undecodable text: {err}") from err
     except (aiohttp.ClientError, TimeoutError) as err:
         raise PskConnectionError(f"Could not reach PSK Reporter: {err}") from err
 
