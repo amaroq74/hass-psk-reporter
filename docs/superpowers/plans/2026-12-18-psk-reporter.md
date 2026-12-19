@@ -36,7 +36,7 @@
 ### Task 1: Repo tooling and the PSK Reporter client
 
 **Files:**
-- Create: `pyproject.toml`, `requirements_test.txt`, `.gitignore`, `LICENSE` (MIT, "Ryan Herbst", 2026), `hacs.json`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`
+- Create: `pyproject.toml`, `requirements_test.txt`, `.gitignore`, `LICENSE` (GPLv3, copied from hass-satpasses), `hacs.json`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`
 - Create: `custom_components/psk_reporter/__init__.py` (docstring only for now), `custom_components/psk_reporter/manifest.json`, `custom_components/psk_reporter/const.py`, `custom_components/psk_reporter/psk.py`
 - Create: `tests/__init__.py`, `tests/conftest.py`, `tests/test_psk.py`, `tests/fixtures/busy.txt`, `tests/fixtures/quiet.txt`
 
@@ -236,7 +236,7 @@ Sections, in order:
    - Long-term statistics are stored by entity ID, so history carries on.
 
    Use `sensor.20m_score` as the example. No owner-specific paths.
-7. **License:** MIT.
+7. **License:** GPLv3.
 
 - [ ] **Step 2: Check links and lint**
 

@@ -1,0 +1,2 @@
+# frequency score #spots #tx #rx
+# grid ZZ99, 0 mins

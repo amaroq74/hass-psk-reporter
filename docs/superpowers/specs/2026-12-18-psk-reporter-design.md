@@ -94,7 +94,7 @@ Mirror `~/projects/hass-satpasses`:
   (2026.10.4) **(call)**.
 - `pyproject.toml` (pytest `asyncio_mode = "auto"`, ruff `py314`),
   `requirements_test.txt` (`pytest-homeassistant-custom-component` at the same
-  pin as hass-satpasses, plus `ruff`), `.gitignore`, MIT `LICENSE`, `README.md`.
+  pin as hass-satpasses, plus `ruff`), `.gitignore`, GPLv3 `LICENSE` (changed from MIT during the build to match the owner's other repos), `README.md`.
 - `.github/workflows/ci.yml` (ruff check, ruff format check, pytest, hassfest,
   HACS action ignoring brands) and `release.yml` (tag must match manifest
   version), copied from hass-satpasses with the domain changed.
