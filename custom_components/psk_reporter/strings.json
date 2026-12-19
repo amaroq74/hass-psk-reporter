@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a grid square",
+        "description": "Band activity is reported for stations in this grid square.",
+        "data": {
+          "grid": "Grid square"
+        },
+        "data_description": {
+          "grid": "2 or 4 characters, such as CM or CM87."
+        }
+      }
+    },
+    "error": {
+      "invalid_grid": "Enter a 2 or 4 character Maidenhead grid, such as CM or CM87.",
+      "grid_too_precise": "PSK Reporter only supports 2 or 4 character grids. Use the first 4 characters.",
+      "cannot_connect": "Could not reach PSK Reporter. Try again."
+    },
+    "abort": {
+      "already_configured": "This grid square is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "poll_interval": "Poll interval (minutes)"
+        },
+        "data_description": {
+          "poll_interval": "PSK Reporter summarises the last 5 minutes. 5 sees all activity; 10 sees half with half the requests."
+        }
+      }
+    }
+  }
+}
