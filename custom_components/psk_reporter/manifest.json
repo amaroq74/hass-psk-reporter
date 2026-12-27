@@ -1,6 +1,7 @@
 {
   "domain": "psk_reporter",
   "name": "PSK Reporter",
+  "categories": ["diy_makers"],
   "codeowners": ["@amaroq74"],
   "config_flow": true,
   "documentation": "https://github.com/amaroq74/hass-psk-reporter",
@@ -8,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/amaroq74/hass-psk-reporter/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

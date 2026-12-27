@@ -5,6 +5,9 @@ Shows current amateur radio band activity around a Maidenhead grid square, using
 160m to 2m gets a sensor whose state is the band's activity score, so a dashboard
 or an automation can tell which bands are open near you right now.
 
+This is an unofficial, community-made integration. It is not affiliated with or
+endorsed by PSK Reporter.
+
 ## Installation
 
 1. In HACS, open the menu and choose **Custom repositories**. Add
