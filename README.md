@@ -84,6 +84,21 @@ a script, you can keep their entity IDs and history:
 Long-term statistics are stored by entity ID, so history graphs carry on, and
 dashboards and automations using the old IDs keep working.
 
+## Compared with other software
+
+- **[PSKReporter HA Bridge](https://github.com/pentafive/pskr-ha-bridge)** is a
+  Home Assistant integration that follows one callsign, or the whole network,
+  over PSK Reporter's live MQTT feed. It has much more detail, such as signal
+  reports, distances, countries, modes and alerts for wanted countries. If you
+  want to know how your own station is doing, use it. This one follows a grid
+  square instead, so it shows which bands are active in an area even when your
+  station is off the air, needs no callsign, and can follow several areas. The
+  two can run together.
+- **[HAM Radio Propagation](https://github.com/emics/ham_radio_propagation)** is
+  a Home Assistant integration that brings in propagation data from hamqsl.com
+  and kc2g.com. This one shows the activity stations are actually reporting in
+  your grid square.
+
 ## License
 
 GNU General Public License v3.0. See [LICENSE](LICENSE).
