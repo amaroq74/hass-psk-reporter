@@ -1,5 +1,7 @@
 # PSK Reporter for Home Assistant
 
+[Project page](https://n6amq.com/psk-reporter/), with a write-up and a screenshot.
+
 Shows current amateur radio band activity around a Maidenhead grid square, using
 [PSK Reporter](https://pskreporter.info/)'s activity summary. Each band from
 160m to 2m gets a sensor whose state is the band's activity score, so a dashboard
