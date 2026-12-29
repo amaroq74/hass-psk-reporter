@@ -7,11 +7,17 @@ Shows current amateur radio band activity around a Maidenhead grid square, using
 160m to 2m gets a sensor whose state is the band's activity score, so a dashboard
 or an automation can tell which bands are open near you right now.
 
+This is an unofficial, community-made integration. It is not affiliated with or
+endorsed by PSK Reporter.
+
 ## Installation
 
-1. In HACS, open the menu and choose **Custom repositories**. Add
-   `https://github.com/amaroq74/hass-psk-reporter` with category **Integration**.
-2. Install **PSK Reporter** and restart Home Assistant.
+1. Open **Settings → Marketplace** (Home Assistant 2026.11 or newer) or
+   [HACS](https://hacs.xyz/) (older versions), search for **PSK Reporter**,
+   download it and restart Home Assistant.
+2. If it doesn't show up, open the menu there, choose **Custom repositories**,
+   add `https://github.com/amaroq74/hass-psk-reporter` with category
+   **Integration**, and search again.
 3. Go to **Settings → Devices & services → Add integration → PSK Reporter**.
 
 ## Configuration
